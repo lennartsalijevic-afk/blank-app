@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-flag-red: #e41e20;
+    --color-flag-black: #0a0a0a;
+    --color-flag-gold: #d4af37;
+  }
+
+  html, body {
+    @apply h-full bg-paper text-ink antialiased;
+  }
+
+  body {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  button {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-flag-red px-5 py-3 font-medium text-white shadow-card transition hover:bg-flag-red-dark active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full bg-flag-black px-5 py-3 font-medium text-white transition hover:opacity-90 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-ink/20 bg-white px-5 py-3 font-medium text-ink transition hover:bg-ink/5 active:scale-[0.98];
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-ink/15 bg-white px-3 py-1.5 text-sm transition hover:border-flag-red;
+  }
+  .chip-active {
+    @apply border-flag-red bg-flag-red text-white;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-ink/15 bg-white px-4 py-3 text-base outline-none transition focus:border-flag-red focus:ring-2 focus:ring-flag-red/20;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink/80;
+  }
+  .card {
+    @apply rounded-3xl bg-white shadow-soft;
+  }
+  .stamp {
+    @apply pointer-events-none absolute top-8 select-none rounded-md border-4 px-4 py-2 text-3xl font-black uppercase tracking-wider;
+  }
+  .stamp-like {
+    @apply left-6 -rotate-12 border-emerald-500 text-emerald-500;
+  }
+  .stamp-nope {
+    @apply right-6 rotate-12 border-flag-red text-flag-red;
+  }
+}
+
+/* Subtle eagle watermark in headers */
+.eagle-bg {
+  background-image: url('/eagle.svg');
+  background-repeat: no-repeat;
+  background-position: right -20px top -10px;
+  background-size: 120px 120px;
+}
