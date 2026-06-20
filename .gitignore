@@ -1,5 +1,9 @@
 .streamlit/secrets.toml
 
+# Pi-hole
+.env
+pihole/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
